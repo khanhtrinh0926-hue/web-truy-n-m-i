@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Kho Truyện Online</title>
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #f8f8f8; margin: 0; }
+    header { background: #673ab7; color: white; text-align: center; padding: 20px; }
+    a { color: #fff; text-decoration: none; margin-left: 10px; }
+    .container { max-width: 900px; margin: 30px auto; }
+    .story-card {
+      background: white; border-radius: 8px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+      margin-bottom: 20px; overflow: hidden; display: flex;
+    }
+    .story-card img { width: 200px; height: 150px; object-fit: cover; }
+    .story-info { padding: 15px; flex: 1; }
+    .story-info h3 { margin: 0; color: #4a148c; }
+    .story-info p { color: #555; }
+    .story-content {
+      display: none; background: #fff; padding: 15px; border-radius: 8px; margin-top: 10px;
+    }
+    button {
+      background: #673ab7; color: white; border: none; border-radius: 5px;
+      padding: 8px 15px; cursor: pointer; margin-right: 10px;
+    }
+    button:hover { background: #5e35b1; }
+    .delete-btn { background: #e53935; }
+    .delete-btn:hover { background: #c62828; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>📚 Kho Truyện Online</h1>
+    <a href="/upload">+ Đăng truyện mới</a>
+  </header>
+
+  <div class="container">
+    {% for story in stories %}
+    <div class="story-card">
+      {% if story.image %}
+      <img src="{{ story.image }}" alt="{{ story.title }}">
+      {% endif %}
+      <div class="story-info">
+        <h3>{{ story.title }}</h3>
+        <p><i>{{ story.description }}</i></p>
+        <form method="POST" action="/delete/{{ loop.index0 }}" style="display:inline;">
+          <button type="button" onclick="toggleStory('{{ loop.index0 }}')">Đọc truyện</button>
+          <button type="submit" class="delete-btn" onclick="return confirm('Bạn có chắc muốn xoá truyện này không?')">Xoá</button>
+        </form>
+      </div>
+    </div>
+    <div id="story-{{ loop.index0 }}" class="story-content">
+      <h2>{{ story.title }}</h2>
+      <p>{{ story.content }}</p>
+    </div>
+    {% endfor %}
+  </div>
+
+  <script>
+    function toggleStory(id) {
+      const content = document.getElementById('story-' + id);
+      content.style.display = content.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>

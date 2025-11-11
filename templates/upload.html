@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Đăng truyện mới</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #fafafa; padding: 30px; }
+    form { max-width: 600px; margin: auto; background: white; padding: 20px;
+           border-radius: 8px; box-shadow: 0 0 5px #ccc; }
+    input, textarea { width: 100%; padding: 10px; margin: 10px 0;
+                      border-radius: 5px; border: 1px solid #ddd; }
+    button { background: #673ab7; color: white; padding: 10px 20px;
+             border: none; border-radius: 5px; cursor: pointer; }
+    button:hover { background: #5e35b1; }
+  </style>
+</head>
+<body>
+  <h1>✍️ Đăng truyện mới</h1>
+  <form method="POST" enctype="multipart/form-data">
+    <label>Tiêu đề truyện:</label>
+    <input type="text" name="title" required>
+
+    <label>Mô tả ngắn:</label>
+    <input type="text" name="description" required>
+
+    <label>Nội dung truyện:</label>
+    <textarea name="content" rows="10" required></textarea>
+
+    <label>Ảnh bìa:</label>
+    <input type="file" name="image" accept="image/*">
+
+    <button type="submit">Đăng truyện</button>
+  </form>
+</body>
+</html>
